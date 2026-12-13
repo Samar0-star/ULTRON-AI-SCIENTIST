@@ -1,0 +1,95 @@
+# =============================================================================
+# ULTRON AI Scientist — Centralized System Configuration
+# =============================================================================
+# Edit THIS SINGLE FILE to tweak all models, context limits, and system parameters.
+# Any change here takes effect immediately across all agents and tools.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. FRONTIER MODEL ROUTING (Astra, Claude Fable 5.1, Mythos 5.1, GPT-6, Gemini 4)
+# -----------------------------------------------------------------------------
+models:
+  # Core reasoning & scientific hypothesis generation
+  hypothesis_generation: "gpt-6-astra"           # Primary hypothesis brainstorming & drafting (Frontier Astra Baseline)
+  hypothesis_validation: "gpt-6-astra"           # Rigorous falsification & counter-hypothesis audit
+  meta_reasoning:        "gpt-6-astra"           # Epistemic direction & strategy steering
+  deep_synthesis:        "gpt-6-astra"           # Complex cross-domain knowledge synthesis
+  consensus:             "gpt-6-astra"           # Multi-agent tribunal verdict aggregation
+
+  # Task planning & architecture
+  decomposition:         "gpt-6-astra"           # Goal decomposition into DAG tasks
+  routing:               "gpt-6-astra"           # Task classification & agent dispatch
+  priority_scoring:      "gpt-6-astra"           # Analytical impact & feasibility scoring
+
+  # Research, Literature & Academic Verification
+  novelty_check:         "gemini-4-thinking"     # Deep semantic search for prior art
+  deep_paper_reading:    "gemini-4-thinking"     # Full-text paper extraction & methodology audit
+  fact_checking:         "gpt-6-astra"           # Verification against world model & grounding
+  qa:                    "gpt-6-astra"           # High-precision technical Q&A
+  search_query:          "gemini-4-flash"        # Academic query formulation (arXiv, S2, PubMed)
+  document_extraction:   "gemini-4-flash"        # Structured tables & data extraction from documents
+  summarization:         "gemini-4-flash"        # Hierarchical summarization
+
+  # Engineering, Code & Report Generation
+  code_generation:       "gpt-6-astra"           # Scientific Python simulation & experimental scripts
+  report_draft:          "gpt-6-astra"           # Section-by-section academic manuscript drafting
+  report_final:          "gpt-6-astra"           # Final publication-grade manuscript compilation
+  vision:                "gemini-4-pro"          # Multimodal figures, plots, & microscopy analysis
+  image_analysis:        "gemini-4-pro"          # High-resolution chart & plot verification
+
+  # Universal Fallbacks
+  primary_reasoning_fallback: "gpt-6-astra"      # Fallback for complex reasoning
+  primary_fast_fallback:      "gemini-4-flash"    # Fallback for extraction & summarization
+
+# -----------------------------------------------------------------------------
+# 2. CONTEXT WINDOW & TRUNCATION LIMITS (Tweak to prevent context choking)
+# -----------------------------------------------------------------------------
+context_limits:
+  # Working context budgets (characters) - unchoked for 1M+ token frontier models
+  max_context_chars: 500000             # Max characters injected into agent prompts (~125k tokens)
+  prompt_truncation_limit: 400000       # Safety ceiling for individual context sections (~100k tokens)
+  max_code_examples: 8                  # Code examples per skill injection
+  max_subfiles_per_skill: 15            # Subfiles loaded per skill manifest
+  max_skill_bundles: 8                  # Total skill bundles active at once
+
+  # Data & Output serialization limits
+  json_max_chars: 400000                # Max characters for JSON serialization
+  list_cap: 5000                         # Max list items in serialized outputs
+  stdout_capture_chars: 250000           # Max stdout captured from sandbox code execution
+  sample_json_chars: 200000             # Max chars for sample data display
+  column_display_limit: 500             # Max columns shown in tabular data preview
+
+# -----------------------------------------------------------------------------
+# 3. ORCHESTRATION & SWARM CAMPAIGN LIMITS
+# -----------------------------------------------------------------------------
+orchestration:
+  max_cycles: 500                        # Maximum iterative research cycles
+  max_parallel_agents: 10               # Maximum concurrent active agents
+  max_runtime_hours: 48.0               # Multi-day campaign horizon (METR-aligned 2-14 day potential)
+  fact_satiety_limit: 50000               # Literature scraping saturation limit (higher = less hallucination)
+  paper_scan_target: 50                 # Abstract scans per cycle
+  deep_read_target: 10                  # Deep PDF analyses per cycle
+  max_findings_per_report: 5000          # Top findings included in final publication
+
+# -----------------------------------------------------------------------------
+# 4. SCIENTIFIC RIGOR & STATISTICAL THRESHOLDS
+# -----------------------------------------------------------------------------
+science:
+  alpha_significance: 0.05              # Standard p-value threshold for hypothesis validation
+  confidence_level: 0.95                # Confidence interval bounds (1 - alpha)
+  effect_size_minimum: 0.2              # Minimum Cohen's d to accept a finding
+  power_target: 0.80                    # Target statistical power (1 - beta)
+  bootstrap_iterations: 2000            # Resampling iterations for empirical p-values
+  welch_z_threshold: 2.576              # Z-score cutoff for statistical conflict detection (p < 0.01)
+  stagnation_cycles: 3                  # Cycles before mutating stagnant hypotheses
+  decay_cycles: 5                       # Cycles without evidence before confidence decays
+
+# -----------------------------------------------------------------------------
+# 5. EXECUTION SANDBOX & RATE LIMITING
+# -----------------------------------------------------------------------------
+execution:
+  sandbox_timeout_seconds: 600          # Code execution timeout in isolated sandbox (seconds)
+  worker_timeout_seconds: 900           # Worker pool timeout before scavenger cancels hung task
+  retry_max_attempts: 3                 # Maximum retries on LLM failure
+  retry_base_delay_seconds: 2.0         # Exponential backoff base delay (seconds)
+  retry_max_delay_seconds: 16.0         # Cap maximum backoff delay to fail faster
